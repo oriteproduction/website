@@ -36,6 +36,12 @@
      e.g.  "aayush3.png"  (the code adds the repo address for you)
 
    Which one is being used is marked on every image line below.
+
+   PAGE WIDTH
+   ----------
+   This page uses the same "container mx-auto px-4" wrapper as your Home,
+   Services and Contact pages, so it lines up exactly with the header and
+   footer on every screen size. Don't remove that wrapper.
    ========================================================================== */
 
 import Image from "next/image"
@@ -185,7 +191,7 @@ const EQUIPMENT = {
   title: "Our Equipment",
   intro: "We use state-of-the-art equipment to ensure the highest quality production for all our projects.",
   categories: [
-    { category: "Cameras", items: ["Sony FX3A", "Sony A7iv", "Sony A7c2", "DJI Osmo Pocket 4", "Sony Alpha Series"] },
+    { category: "Cameras", items: ["Sony A7iii", "Sony A7iv", "Sony A7c2", "GoPro Hero 7", "Sony Alpha Series"] },
     { category: "Aerial", items: ["DJI Mavic Air 2S", "DJI Avata 2", "DJI Drone"] },
     {
       category: "Audio",
@@ -230,220 +236,216 @@ const CTA = {
 const imageUrl = (path: string) => (path.startsWith("/") ? path : `${IMAGE_BASE}/${path}`)
 
 // The rounded tile used throughout the page
-const TILE = "rounded-[22px] border border-zinc-800 bg-zinc-950"
+const TILE = "rounded-2xl border border-zinc-800 bg-zinc-950"
 
 export default function AboutPageClient() {
   return (
     <main className="min-h-screen bg-black text-white pt-24">
-      {/* ---------------- HERO + STORY + MISSION (the bento grid) --------------- */}
-      <section className="px-4 sm:px-8 lg:px-14 pt-6 sm:pt-10">
-        {/* Row 1 — title tile + red intro tile */}
-        <div className="grid gap-5 lg:grid-cols-3">
-          <div className={`${TILE} lg:col-span-2 p-8 sm:p-11 flex flex-col justify-center gap-4 min-h-[200px] lg:min-h-[300px]`}>
-            <span className="text-sm font-semibold uppercase tracking-[0.2em] text-red-500">{HERO.eyebrow}</span>
-            <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-extrabold leading-[1.02] tracking-tighter">
-              {HERO.title}
-            </h1>
-          </div>
-          <div className="rounded-[22px] border border-red-600 bg-red-600 p-8 sm:p-11 flex items-center">
-            <p className="text-lg sm:text-xl leading-relaxed text-white">{HERO.intro}</p>
-          </div>
-        </div>
-
-        {/* Row 2 — Story | the two collages | Mission */}
-        <div className="grid gap-5 lg:grid-cols-3 mt-5">
-          <div className={`${TILE} p-8 sm:p-10 flex flex-col gap-4`}>
-            <h2 className="text-3xl font-extrabold tracking-tight">{STORY.title}</h2>
-            {STORY.paragraphs.map((text, i) => (
-              <p key={i} className="text-[15px] leading-relaxed text-zinc-400">
-                {text}
-              </p>
-            ))}
-          </div>
-
-          <div className="flex flex-col gap-5 order-first lg:order-none">
-            <div className="relative h-56 lg:h-1/2 min-h-[220px] overflow-hidden rounded-[22px] group">
-              <Image
-                src={STORY.image}
-                alt={STORY.imageAlt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-              />
-            </div>
-            <div className="relative h-56 lg:h-1/2 min-h-[220px] overflow-hidden rounded-[22px] group">
-              <Image
-                src={MISSION.image}
-                alt={MISSION.imageAlt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 33vw"
-                className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-              />
-            </div>
-          </div>
-
-          <div className={`${TILE} p-8 sm:p-10 flex flex-col gap-4`}>
-            <h2 className="text-3xl font-extrabold tracking-tight">{MISSION.title}</h2>
-            {MISSION.paragraphs.map((text, i) => (
-              <p key={i} className="text-[15px] leading-relaxed text-zinc-400">
-                {text}
-              </p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------ VALUES -------------------------------- */}
-      <section className="px-4 sm:px-8 lg:px-14 pt-20 sm:pt-28">
-        <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight mb-8">{VALUES.title}</h2>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {VALUES.items.map((value) => (
+      {/* Same container as every other page, so the edges line up with the
+          header and footer at all screen sizes. */}
+      <div className="container mx-auto px-4">
+        {/* ------------- HERO + STORY + MISSION (the bento grid) ------------- */}
+        <section className="pt-6 sm:pt-10">
+          {/* Row 1 — title tile + red intro tile */}
+          <div className="grid gap-5 lg:grid-cols-3">
             <div
-              key={value.title}
-              className={`${
-                value.highlight ? "rounded-[22px] border border-red-600 bg-red-600" : TILE
-              } p-7 sm:p-8 flex flex-col gap-3 min-h-[180px]`}
+              className={`${TILE} lg:col-span-2 p-8 sm:p-10 flex flex-col justify-center gap-4 min-h-[200px] lg:min-h-[280px]`}
             >
-              <span className="text-2xl font-extrabold">{value.title}</span>
-              <span className={`text-sm leading-relaxed ${value.highlight ? "text-red-100" : "text-zinc-400"}`}>
-                {value.description}
-              </span>
+              <span className="text-sm font-semibold uppercase tracking-[0.2em] text-red-500">{HERO.eyebrow}</span>
+              <h1 className="text-4xl sm:text-5xl font-extrabold leading-[1.05] tracking-tight">{HERO.title}</h1>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ------------------------------- TEAM --------------------------------- */}
-      <section className="px-4 sm:px-8 lg:px-14 pt-20 sm:pt-28">
-        <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight mb-3">{TEAM.title}</h2>
-        <p className="max-w-2xl text-base leading-relaxed text-zinc-400 mb-8">{TEAM.intro}</p>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {TEAM.members.map((member) => {
-            // The whole tile is a link when the member has one
-            const inner = (
-              <>
-                <span className="relative block h-24 w-24 overflow-hidden rounded-full">
-                  <Image
-                    src={imageUrl(member.image)}
-                    alt={member.name}
-                    fill
-                    sizes="96px"
-                    className="object-cover"
-                  />
-                </span>
-                <span className="flex flex-col gap-1">
-                  <span className="text-lg font-bold">{member.name}</span>
-                  <span className="text-sm text-red-500">{member.role}</span>
-                </span>
-                <span className="text-[13px] leading-relaxed text-zinc-400">{member.bio}</span>
-                {member.link && (
-                  <span className="mt-auto pt-2 text-sm font-semibold text-red-500">{member.linkLabel} →</span>
-                )}
-              </>
-            )
-
-            return member.link ? (
-              <Link
-                key={member.name}
-                href={member.link}
-                target={member.link.startsWith("http") ? "_blank" : undefined}
-                rel={member.link.startsWith("http") ? "noopener noreferrer" : undefined}
-                className={`${TILE} p-7 flex flex-col gap-4 transition-colors duration-300 hover:border-red-500/60`}
-              >
-                {inner}
-              </Link>
-            ) : (
-              <div key={member.name} className={`${TILE} p-7 flex flex-col gap-4`}>
-                {inner}
-              </div>
-            )
-          })}
-        </div>
-      </section>
-
-      {/* ----------------------------- EQUIPMENT ------------------------------ */}
-      <section className="px-4 sm:px-8 lg:px-14 pt-20 sm:pt-28">
-        <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight mb-3">{EQUIPMENT.title}</h2>
-        <p className="max-w-2xl text-base leading-relaxed text-zinc-400 mb-8">{EQUIPMENT.intro}</p>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {EQUIPMENT.categories.map((group) => (
-            <div key={group.category} className={`${TILE} p-7 sm:p-8 flex flex-col gap-3`}>
-              <h3 className="text-xl font-extrabold">{group.category}</h3>
-              <ul className="space-y-1.5">
-                {group.items.map((item) => (
-                  <li key={item} className="text-sm text-zinc-400">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ------------------------- CTA + BUSINESS CARD ------------------------ */}
-      <section className="px-4 sm:px-8 lg:px-14 pt-20 sm:pt-28 pb-14">
-        <div className="grid gap-5 lg:grid-cols-2">
-          {/* Red tile */}
-          <div className="rounded-[22px] border border-red-800 bg-red-800 p-8 sm:p-12 flex flex-col justify-between gap-10">
-            <div className="flex flex-col gap-4">
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-[1.05] tracking-tight">
-                {CTA.title}
-              </h2>
-              <p className="text-lg leading-relaxed text-red-100">{CTA.body}</p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-              <Link href={CTA.primaryButtonHref}>
-                <Button size="lg" className="w-full sm:w-auto bg-white text-red-800 hover:bg-gray-100">
-                  {CTA.primaryButtonLabel}
-                </Button>
-              </Link>
-              <Link href={CTA.secondaryButtonHref}>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="w-full sm:w-auto border-white text-white hover:bg-white hover:text-red-800 bg-transparent"
-                >
-                  {CTA.secondaryButtonLabel}
-                </Button>
-              </Link>
+            <div className="rounded-2xl border border-red-600 bg-red-600 p-8 sm:p-10 flex items-center">
+              <p className="text-lg leading-relaxed text-white">{HERO.intro}</p>
             </div>
           </div>
 
-          {/* Business card tile — the 3D flip, same as before */}
-          <div className={`${TILE} p-8 sm:p-10 flex flex-col items-center justify-center gap-5`}>
-            <div className="perspective-1000 w-full max-w-[30rem]">
-              <div className="flip-card w-full">
-                <div className="flip-card-inner relative w-full aspect-[2/1] preserve-3d transition-transform duration-700">
-                  {/* Front */}
-                  <div className="flip-card-front absolute inset-0 h-full w-full backface-hidden overflow-hidden rounded-lg shadow-2xl">
-                    <Image
-                      src={CTA.cardFront}
-                      alt="Business Card Front"
-                      fill
-                      sizes="(max-width: 1024px) 90vw, 480px"
-                      className="object-cover"
-                    />
-                  </div>
-                  {/* Back */}
-                  <div className="flip-card-back absolute inset-0 h-full w-full backface-hidden rotate-y-180 overflow-hidden rounded-lg shadow-2xl">
-                    <Image
-                      src={CTA.cardBack}
-                      alt="Business Card Back"
-                      fill
-                      sizes="(max-width: 1024px) 90vw, 480px"
-                      className="object-cover"
-                    />
+          {/* Row 2 — Story | the two collages | Mission */}
+          <div className="grid gap-5 lg:grid-cols-3 mt-5">
+            <div className={`${TILE} p-8 flex flex-col gap-4`}>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{STORY.title}</h2>
+              {STORY.paragraphs.map((text, i) => (
+                <p key={i} className="text-[15px] leading-relaxed text-gray-400">
+                  {text}
+                </p>
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-5 order-first lg:order-none">
+              <div className="relative h-56 lg:h-1/2 lg:min-h-[200px] overflow-hidden rounded-2xl group">
+                <Image
+                  src={STORY.image}
+                  alt={STORY.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
+                />
+              </div>
+              <div className="relative h-56 lg:h-1/2 lg:min-h-[200px] overflow-hidden rounded-2xl group">
+                <Image
+                  src={MISSION.image}
+                  alt={MISSION.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
+                />
+              </div>
+            </div>
+
+            <div className={`${TILE} p-8 flex flex-col gap-4`}>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{MISSION.title}</h2>
+              {MISSION.paragraphs.map((text, i) => (
+                <p key={i} className="text-[15px] leading-relaxed text-gray-400">
+                  {text}
+                </p>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ----------------------------- VALUES ----------------------------- */}
+        <section className="pt-16 sm:pt-24">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-8">{VALUES.title}</h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {VALUES.items.map((value) => (
+              <div
+                key={value.title}
+                className={`${
+                  value.highlight ? "rounded-2xl border border-red-600 bg-red-600" : TILE
+                } p-7 flex flex-col gap-3 min-h-[180px]`}
+              >
+                <span className="text-xl font-bold">{value.title}</span>
+                <span className={`text-sm leading-relaxed ${value.highlight ? "text-red-100" : "text-gray-400"}`}>
+                  {value.description}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ------------------------------ TEAM ------------------------------ */}
+        <section className="pt-16 sm:pt-24">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">{TEAM.title}</h2>
+          <p className="max-w-2xl text-base leading-relaxed text-gray-400 mb-8">{TEAM.intro}</p>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {TEAM.members.map((member) => {
+              // The whole tile is a link when the member has one
+              const inner = (
+                <>
+                  <span className="relative block h-24 w-24 overflow-hidden rounded-full">
+                    <Image src={imageUrl(member.image)} alt={member.name} fill sizes="96px" className="object-cover" />
+                  </span>
+                  <span className="flex flex-col gap-1">
+                    <span className="text-lg font-bold">{member.name}</span>
+                    <span className="text-sm text-red-500">{member.role}</span>
+                  </span>
+                  <span className="text-[13px] leading-relaxed text-gray-400">{member.bio}</span>
+                  {member.link && (
+                    <span className="mt-auto pt-2 text-sm font-semibold text-red-500">{member.linkLabel} →</span>
+                  )}
+                </>
+              )
+
+              return member.link ? (
+                <Link
+                  key={member.name}
+                  href={member.link}
+                  target={member.link.startsWith("http") ? "_blank" : undefined}
+                  rel={member.link.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className={`${TILE} p-7 flex flex-col gap-4 transition-colors duration-300 hover:border-red-500/60`}
+                >
+                  {inner}
+                </Link>
+              ) : (
+                <div key={member.name} className={`${TILE} p-7 flex flex-col gap-4`}>
+                  {inner}
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* ---------------------------- EQUIPMENT --------------------------- */}
+        <section className="pt-16 sm:pt-24">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">{EQUIPMENT.title}</h2>
+          <p className="max-w-2xl text-base leading-relaxed text-gray-400 mb-8">{EQUIPMENT.intro}</p>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {EQUIPMENT.categories.map((group) => (
+              <div key={group.category} className={`${TILE} p-7 flex flex-col gap-3`}>
+                <h3 className="text-xl font-bold">{group.category}</h3>
+                <ul className="space-y-1.5">
+                  {group.items.map((item) => (
+                    <li key={item} className="text-sm text-gray-400">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ------------------------ CTA + BUSINESS CARD --------------------- */}
+        <section className="pt-16 sm:pt-24 pb-16 sm:pb-20">
+          <div className="grid gap-5 lg:grid-cols-2">
+            {/* Red tile */}
+            <div className="rounded-2xl border border-red-800 bg-red-800 p-8 sm:p-10 flex flex-col justify-between gap-8">
+              <div className="flex flex-col gap-4">
+                <h2 className="text-3xl md:text-4xl font-bold leading-tight tracking-tight">{CTA.title}</h2>
+                <p className="text-lg leading-relaxed text-red-100">{CTA.body}</p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <Link href={CTA.primaryButtonHref}>
+                  <Button size="lg" className="w-full sm:w-auto bg-white text-red-700 hover:bg-gray-100">
+                    {CTA.primaryButtonLabel}
+                  </Button>
+                </Link>
+                <Link href={CTA.secondaryButtonHref}>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="w-full sm:w-auto border-white text-white hover:bg-white hover:text-red-700 bg-transparent"
+                  >
+                    {CTA.secondaryButtonLabel}
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            {/* Business card tile — the 3D flip, same as before */}
+            <div className={`${TILE} p-8 flex flex-col items-center justify-center gap-5`}>
+              <div className="perspective-1000 w-full max-w-[30rem]">
+                <div className="flip-card w-full">
+                  <div className="flip-card-inner relative w-full aspect-[2/1] preserve-3d transition-transform duration-700">
+                    {/* Front */}
+                    <div className="flip-card-front absolute inset-0 h-full w-full backface-hidden overflow-hidden rounded-lg shadow-2xl">
+                      <Image
+                        src={CTA.cardFront}
+                        alt="Business Card Front"
+                        fill
+                        sizes="(max-width: 1024px) 90vw, 480px"
+                        className="object-cover"
+                      />
+                    </div>
+                    {/* Back */}
+                    <div className="flip-card-back absolute inset-0 h-full w-full backface-hidden rotate-y-180 overflow-hidden rounded-lg shadow-2xl">
+                      <Image
+                        src={CTA.cardBack}
+                        alt="Business Card Back"
+                        fill
+                        sizes="(max-width: 1024px) 90vw, 480px"
+                        className="object-cover"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
+              <span className="text-sm text-gray-500">{CTA.cardHint}</span>
             </div>
-            <span className="text-sm text-zinc-500">{CTA.cardHint}</span>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <style jsx>{`
         .perspective-1000 {
