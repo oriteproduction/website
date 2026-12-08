@@ -191,7 +191,7 @@ const EQUIPMENT = {
   title: "Our Equipment",
   intro: "We use state-of-the-art equipment to ensure the highest quality production for all our projects.",
   categories: [
-    { category: "Cameras", items: ["Sony A7iii", "Sony A7iv", "Sony A7c2", "GoPro Hero 7", "Sony Alpha Series"] },
+    { category: "Cameras", items: ["Sony FX3A", "Sony A7iv", "Sony A7c2", "GoPro Hero 7", "Sony Alpha Series"] },
     { category: "Aerial", items: ["DJI Mavic Air 2S", "DJI Avata 2", "DJI Drone"] },
     {
       category: "Audio",
