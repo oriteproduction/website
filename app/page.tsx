@@ -35,6 +35,8 @@ export default function Home() {
     { key: 16, imgSrc: "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/cureblindnessprojectlogo.png" },
     { key: 17, imgSrc: "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/floralogo.png" },
     { key: 18, imgSrc: "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nettvlogo.png" },
+    { key: 18, imgSrc: "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkos_logo.png" },
+    
 
 
 
