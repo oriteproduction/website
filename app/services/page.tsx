@@ -746,7 +746,7 @@ function ServicesPageContent() {
 
       {/* Behind the Scenes */}
       <section className="py-12 sm:py-16 lg:py-20 relative bg-black">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="container mx-auto px-4 relative z-10">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center text-white mb-12 sm:mb-16">
             Behind the Scenes
           </h2>
@@ -819,7 +819,7 @@ function ServicesPageContent() {
             </p>
           </div>
 
-          <div className="relative max-w-7xl mx-auto px-10 sm:px-14">
+          <div className="relative px-14">
             <div className="overflow-hidden">
               <div
                 className="flex transition-transform duration-500 ease-in-out"
