@@ -260,12 +260,12 @@ ${message}
 
         {/* -------------------- FORM + DETAILS + SOCIALS ------------------- */}
         <section className="pt-5">
-          <div className="grid gap-5 lg:grid-cols-3 items-start">
+          <div className="grid gap-5 lg:grid-cols-3">
             {/* The form */}
-            <div className={`${TILE} lg:col-span-2 p-8 sm:p-10`}>
+            <div className={`${TILE} lg:col-span-2 p-8 sm:p-10 flex flex-col`}>
               <h2 className="text-2xl font-bold mb-6">{FORM.title}</h2>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="flex flex-col flex-1 space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium mb-1">
@@ -342,7 +342,7 @@ ${message}
                   />
                 </div>
 
-                <div>
+                <div className="flex flex-1 flex-col">
                   <label htmlFor="message" className="block text-sm font-medium mb-1">
                     {FORM.labels.message} <span className="text-red-500">*</span>
                   </label>
@@ -353,7 +353,7 @@ ${message}
                     onChange={handleChange}
                     required
                     rows={6}
-                    className="bg-zinc-900 border-zinc-800"
+                    className="bg-zinc-900 border-zinc-800 h-full min-h-[140px] resize-none"
                   />
                 </div>
 
