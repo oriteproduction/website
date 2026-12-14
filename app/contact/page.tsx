@@ -493,6 +493,8 @@ ${message}
             ))}
           </div>
         </section>
+         {/* A subtle hairline that closes the page off above the footer. */}
+        <div className="border-t border-zinc-800" />
       </div>
     </main>
   )
