@@ -195,14 +195,14 @@ const EQUIPMENT = {
   title: "Our Equipment",
   intro: "We use state-of-the-art equipment to ensure the highest quality production for all our projects.",
   categories: [
-    { category: "Cameras", items: ["Sony A7iii", "Sony A7iv", "Sony A7c2", "GoPro Hero 7", "Sony Alpha Series"] },
+    { category: "Cameras", items: ["Sony FX3A", "Sony A7IV", "Sony A7C2", "DJI Osmo Pocket", "Sony Alpha Series"] },
     { category: "Aerial", items: ["DJI Mavic Air 2S", "DJI Avata 2", "DJI Drone"] },
     {
       category: "Audio",
       items: ["Saramonic Blink500 B2", "DJI Mic mini", "Boya Boom Mic", "Zoom f5 Recorder", "Wireless Lavalier Systems"],
     },
     { category: "Lighting", items: ["Aputure 200d", "Aputure Tube t2c", "Godox Flash Series", "Aputure MC"] },
-    { category: "Support", items: ["Zhiyun Weebil Lab", "Zhiyun Weebil S", "Video Tripods", "C Stands"] },
+    { category: "Support", items: ["DJI RS5 Pro", "Zhiyun Gimbal", "Video Tripods", "C Stands"] },
     {
       category: "Post-Production",
       items: ["Adobe Creative Suite", "DaVinci Resolve Studio", "Envato Elements", "Epidemic Sounds"],
