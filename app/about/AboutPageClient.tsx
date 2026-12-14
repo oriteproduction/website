@@ -85,7 +85,8 @@ const STORY = {
    -------------------------------------------------------------------------- */
 const MISSION = {
   title: "Our Mission",
-  image: "stupa1.jpg: "Our Mission",
+  image: "stupa1.jpg: 
+  imageAlt: "Our Mission",
   paragraphs: [
     "At Orite Production, our mission is to transform ideas into impactful visual experiences that resonate with audiences and achieve our clients' objectives.",
     "We believe in the power of storytelling to connect, inspire, and drive action. Every project we undertake is approached with creativity, technical excellence, and a deep understanding of our clients' needs.",
