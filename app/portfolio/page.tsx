@@ -744,7 +744,10 @@ export default function PortfolioPage() {
           </div>
         </div>
       </section>
-
+       {/* A subtle hairline that closes the page off above the footer. */}
+      <div className="container mx-auto px-4">
+        <div className="border-t border-zinc-800" />
+      </div>
       <style jsx global>{`
         @keyframes marquee {
           0% {
