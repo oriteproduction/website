@@ -71,7 +71,7 @@ const HERO = {
    -------------------------------------------------------------------------- */
 const STORY = {
   title: "Our Story",
-  image: "drone4.jpg", // from your own project (/public)
+  image: "drone4.jpg", // from your GitHub thumbnails repo
   imageAlt: "Orite Production Team",
   paragraphs: [
     "Founded in Nepal with a passion for visual storytelling, Orite Production has grown into a full-service multimedia production company. Our journey began with a simple belief: every brand, every story, deserves to be told with creativity and precision.",
@@ -85,7 +85,7 @@ const STORY = {
    -------------------------------------------------------------------------- */
 const MISSION = {
   title: "Our Mission",
-  image: "stupa1.jpg" ,
+  image: "stupa1.jpg", // from your GitHub thumbnails repo
   imageAlt: "Our Mission",
   paragraphs: [
     "At Orite Production, our mission is to transform ideas into impactful visual experiences that resonate with audiences and achieve our clients' objectives.",
@@ -191,7 +191,7 @@ const EQUIPMENT = {
   title: "Our Equipment",
   intro: "We use state-of-the-art equipment to ensure the highest quality production for all our projects.",
   categories: [
-    { category: "Cameras", items: ["Sony FX3A", "Sony A7iv", "Sony A7c2", "GoPro Hero 7", "Sony Alpha Series"] },
+    { category: "Cameras", items: ["Sony A7iii", "Sony A7iv", "Sony A7c2", "GoPro Hero 7", "Sony Alpha Series"] },
     { category: "Aerial", items: ["DJI Mavic Air 2S", "DJI Avata 2", "DJI Drone"] },
     {
       category: "Audio",
@@ -273,7 +273,7 @@ export default function AboutPageClient() {
             <div className="flex flex-col gap-5 order-first lg:order-none">
               <div className="relative h-56 lg:h-1/2 lg:min-h-[200px] overflow-hidden rounded-2xl group">
                 <Image
-                  src={STORY.image}
+                  src={imageUrl(STORY.image)}
                   alt={STORY.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 33vw"
@@ -282,7 +282,7 @@ export default function AboutPageClient() {
               </div>
               <div className="relative h-56 lg:h-1/2 lg:min-h-[200px] overflow-hidden rounded-2xl group">
                 <Image
-                  src={MISSION.image}
+                  src={imageUrl(MISSION.image)}
                   alt={MISSION.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 33vw"
@@ -421,7 +421,7 @@ export default function AboutPageClient() {
                     {/* Front */}
                     <div className="flip-card-front absolute inset-0 h-full w-full backface-hidden overflow-hidden rounded-lg shadow-2xl">
                       <Image
-                        src={CTA.cardFront}
+                        src={imageUrl(CTA.cardFront)}
                         alt="Business Card Front"
                         fill
                         sizes="(max-width: 1024px) 90vw, 480px"
@@ -431,7 +431,7 @@ export default function AboutPageClient() {
                     {/* Back */}
                     <div className="flip-card-back absolute inset-0 h-full w-full backface-hidden rotate-y-180 overflow-hidden rounded-lg shadow-2xl">
                       <Image
-                        src={CTA.cardBack}
+                        src={imageUrl(CTA.cardBack)}
                         alt="Business Card Back"
                         fill
                         sizes="(max-width: 1024px) 90vw, 480px"
