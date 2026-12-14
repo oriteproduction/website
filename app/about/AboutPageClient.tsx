@@ -71,7 +71,7 @@ const HERO = {
    -------------------------------------------------------------------------- */
 const STORY = {
   title: "Our Story",
-  image: "/images/design-mode/drone4.jpg", // from your own project (/public)
+  image: "drone4.jpg", // from your own project (/public)
   imageAlt: "Orite Production Team",
   paragraphs: [
     "Founded in Nepal with a passion for visual storytelling, Orite Production has grown into a full-service multimedia production company. Our journey began with a simple belief: every brand, every story, deserves to be told with creativity and precision.",
@@ -85,8 +85,7 @@ const STORY = {
    -------------------------------------------------------------------------- */
 const MISSION = {
   title: "Our Mission",
-  image: "/images/design-mode/stupa1.jpg", // from your own project (/public)
-  imageAlt: "Our Mission",
+  image: "stupa1: "Our Mission",
   paragraphs: [
     "At Orite Production, our mission is to transform ideas into impactful visual experiences that resonate with audiences and achieve our clients' objectives.",
     "We believe in the power of storytelling to connect, inspire, and drive action. Every project we undertake is approached with creativity, technical excellence, and a deep understanding of our clients' needs.",
