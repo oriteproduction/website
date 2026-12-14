@@ -199,7 +199,7 @@ const EQUIPMENT = {
     { category: "Aerial", items: ["DJI Mavic Air 2S", "DJI Avata 2", "DJI Drone"] },
     {
       category: "Audio",
-      items: ["Saramonic Blink500 B2", "DJI Mic mini", "Boya Boom Mic", "Zoom f5 Recorder", "Wireless Lavalier Systems"],
+      items: ["Saramonic Blink500 B2", "DJI Mic Mini", "Boya Boom Mic", "Zoom H8 Recorder", "Wireless Lavalier Systems"],
     },
     { category: "Lighting", items: ["Aputure 200d", "Aputure Tube t2c", "Godox Flash Series", "Aputure MC"] },
     { category: "Support", items: ["DJI RS5 Pro", "Zhiyun Gimbal", "Video Tripods", "C Stands"] },
