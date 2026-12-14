@@ -98,8 +98,7 @@ const MISSION = {
    EDIT 4 — OUR CORE VALUES
 
    Six tiles in a grid. Add or remove one and the grid rearranges itself.
-   Put  highlight: true,  on ONE value to make its tile red. Remove that
-   line (or set it to false) to make the tile plain again.
+   Every tile turns red when the mouse is over it, so no tile is singled out.
    -------------------------------------------------------------------------- */
 const VALUES = {
   title: "Our Core Values",
@@ -111,7 +110,6 @@ const VALUES = {
     },
     {
       title: "Excellence",
-      highlight: true, // ← this one is the red tile
       description:
         "We are committed to delivering the highest quality in everything we do, from concept to final delivery.",
     },
@@ -160,6 +158,12 @@ const TEAM = {
       linkLabel: "View profile",
     },
     {
+      name: "Garima Khanal",
+      role: "Production Manager",
+      image: "garima.png",
+      bio: "Garima keeps every production running on time and on budget, coordinating crew, schedules and clients from the first call through to final delivery.",
+    },
+    {
       name: "Shishir Thapa",
       role: "Videographer",
       image: "shishir.png",
@@ -195,7 +199,7 @@ const EQUIPMENT = {
     { category: "Aerial", items: ["DJI Mavic Air 2S", "DJI Avata 2", "DJI Drone"] },
     {
       category: "Audio",
-      items: ["Saramonic Blink500 B2", "Boya Boom Mic", "Zoom f5 Recorder", "Wireless Lavalier Systems"],
+      items: ["Saramonic Blink500 B2", "DJI Mic mini", "Boya Boom Mic", "Zoom f5 Recorder", "Wireless Lavalier Systems"],
     },
     { category: "Lighting", items: ["Aputure 200d", "Aputure Tube t2c", "Godox Flash Series", "Aputure MC"] },
     { category: "Support", items: ["Zhiyun Weebil Lab", "Zhiyun Weebil S", "Video Tripods", "C Stands"] },
@@ -309,12 +313,10 @@ export default function AboutPageClient() {
             {VALUES.items.map((value) => (
               <div
                 key={value.title}
-                className={`${
-                  value.highlight ? "rounded-2xl border border-red-600 bg-red-600" : TILE
-                } p-7 flex flex-col gap-3 min-h-[180px]`}
+                className={`${TILE} group p-7 flex flex-col gap-3 min-h-[180px] transition-colors duration-300 hover:border-red-600 hover:bg-red-600`}
               >
                 <span className="text-xl font-bold">{value.title}</span>
-                <span className={`text-sm leading-relaxed ${value.highlight ? "text-red-100" : "text-gray-400"}`}>
+                <span className="text-sm leading-relaxed text-gray-400 transition-colors duration-300 group-hover:text-red-100">
                   {value.description}
                 </span>
               </div>
@@ -327,7 +329,9 @@ export default function AboutPageClient() {
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">{TEAM.title}</h2>
           <p className="max-w-2xl text-base leading-relaxed text-gray-400 mb-8">{TEAM.intro}</p>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Five across on desktop. For three-then-two instead, change
+              lg:grid-cols-5  to  lg:grid-cols-3 */}
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {TEAM.members.map((member) => {
               // The whole tile is a link when the member has one
               const inner = (
@@ -445,6 +449,9 @@ export default function AboutPageClient() {
             </div>
           </div>
         </section>
+
+        {/* A subtle hairline that closes the page off above the footer. */}
+        <div className="border-t border-zinc-800" />
       </div>
 
       <style jsx>{`
