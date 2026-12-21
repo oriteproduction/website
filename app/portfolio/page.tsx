@@ -696,6 +696,20 @@ function VerticalFilmsSection() {
 }
 
 export default function PortfolioPage() {
+  // Slows the Behind the Scenes strip to a quarter speed while the mouse is over it.
+  const marqueeRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = marqueeRef.current
+    if (!el) return
+    const slow = () => el.getAnimations().forEach((a) => (a.playbackRate = 0.25))
+    const normal = () => el.getAnimations().forEach((a) => (a.playbackRate = 1))
+    el.addEventListener("mouseenter", slow)
+    el.addEventListener("mouseleave", normal)
+    return () => {
+      el.removeEventListener("mouseenter", slow)
+      el.removeEventListener("mouseleave", normal)
+    }
+  }, [])
   return (
     <main className="min-h-screen bg-black text-white pt-24">
       <div className="container mx-auto px-4 py-16">
@@ -850,7 +864,7 @@ export default function PortfolioPage() {
           </div>
 
           <div className="overflow-hidden relative">
-            <div className="flex animate-marquee space-x-6">
+            <div ref={marqueeRef} className="flex animate-marquee space-x-6">
               {[...behindScenesImages, ...behindScenesImages].map((src, index) => (
                 <div
                   key={index}
