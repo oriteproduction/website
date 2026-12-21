@@ -58,6 +58,7 @@ const documentaryVerticals: VerticalFilm[] = [
 ]
 
 const behindScenesImages = [
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts13.jpeg",
   "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/cbpbts1a.JPG",
   "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/cbpbts2a.JPG",
   "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/cbpbts3a.JPG",
@@ -68,6 +69,20 @@ const behindScenesImages = [
   "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/cbpbts8a.JPG",
   "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/cbpbts9a.JPG",
   "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/cbpbts10a.JPG",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts1.jpeg",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts2.jpeg",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts3.jpeg",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts4.jpeg",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts5.jpeg",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts6.jpeg",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts7.jpeg",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts8.jpeg",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts9.jpeg",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts10.jpeg",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts11.jpeg",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts12.jpeg",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts14.jpeg",
+  "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/nkosbts15.jpeg",
   "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/pic6.jpg",
   "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/pic5.jpg",
   "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/pic7.jpg",
