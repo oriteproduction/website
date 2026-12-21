@@ -1,3 +1,19 @@
+/* ==========================================================================
+   ORITE PRODUCTION — CLIENT LOGO MARQUEE
+   ==========================================================================
+
+   WHAT TO TUNE, AND WHERE
+   -----------------------
+   Speed        → --scroll-speed   (bigger number = slower)
+   Logo size    → .carouselItem img  (width / height)
+   Gap          → .carouselItem      (padding — half the gap on each side)
+   Hover zoom   → .carouselItem:hover img   (the scale number)
+
+   IMPORTANT: the logo size below only works if the inline "style" attribute
+   is removed from the <Image> in page.tsx. An inline style always beats a
+   stylesheet, so while that attribute is there, this file cannot resize them.
+   ========================================================================== */
+
 .carouselWrapper {
   overflow: hidden;
   width: 100%;
@@ -5,7 +21,7 @@
   padding: 2rem 0;
 
   /* Smooth and consistent scroll speed */
-  --scroll-speed: 25s;
+  --scroll-speed: 38s;
 }
 
 .carouselTrack {
@@ -15,10 +31,9 @@
   align-items: center;
 }
 
-@media (max-width: 768px) {
-  .carouselWrapper {
-    --scroll-speed: 25s;
-  }
+/* Hovering anywhere on the strip freezes the movement. */
+.carouselWrapper:hover .carouselTrack {
+  animation-play-state: paused;
 }
 
 .carouselItem {
@@ -27,20 +42,22 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 120px; /* slightly taller */
+  min-height: 140px;
 }
 
 /* Bigger logos by default */
 .carouselItem img {
-  width: 400px;
-  height: 400px;
+  width: 240px;
+  height: 120px;
   object-fit: contain;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Simple scale-up on hover */
-.carouselItem img:hover {
-  transform: scale(1.1);
+/* Scale up when the cursor is anywhere on the logo's tile, not only on the
+   artwork itself — easier to trigger, especially on wide logos with a lot of
+   transparent space around them. */
+.carouselItem:hover img {
+  transform: scale(1.18);
 }
 
 @keyframes scroll {
@@ -49,5 +66,40 @@
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+/* ---- Tablet ---- */
+@media (max-width: 1024px) {
+  .carouselItem {
+    padding: 0 1.5rem;
+    min-height: 120px;
+  }
+  .carouselItem img {
+    width: 190px;
+    height: 100px;
+  }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 768px) {
+  .carouselWrapper {
+    --scroll-speed: 28s;
+    padding: 1.25rem 0;
+  }
+  .carouselItem {
+    padding: 0 1.1rem;
+    min-height: 96px;
+  }
+  .carouselItem img {
+    width: 150px;
+    height: 78px;
+  }
+}
+
+/* Respects the "reduce motion" accessibility setting. */
+@media (prefers-reduced-motion: reduce) {
+  .carouselTrack {
+    animation: none;
   }
 }
