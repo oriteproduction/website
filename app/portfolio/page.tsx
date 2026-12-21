@@ -28,6 +28,35 @@ interface Reel {
   videoUrl: string
 }
 
+/* --------------------------------------------------------------------------
+   VERTICAL FORMAT FILMS — shown only under the Documentary tab
+
+   To add one: copy a block below and change the four lines. The video id is
+   the part of a YouTube link after "shorts/", "youtu.be/" or "v=".
+   Three fit across on a desktop; a fourth starts a new centred row.
+   -------------------------------------------------------------------------- */
+interface VerticalFilm {
+  id: number
+  title: string
+  thumbnail: string
+  videoUrl: string
+}
+
+const documentaryVerticals: VerticalFilm[] = [
+  {
+    id: 1,
+    title: "NKOS Nepal 1",
+    thumbnail: "https://img.youtube.com/vi/WIDSnU6uM_E/maxresdefault.jpg",
+    videoUrl: "https://www.youtube.com/shorts/WIDSnU6uM_E",
+  },
+  {
+    id: 2,
+    title: "NKOS Nepal 2",
+    thumbnail: "https://img.youtube.com/vi/60Zy94O2ytY/maxresdefault.jpg",
+    videoUrl: "https://www.youtube.com/shorts/60Zy94O2ytY",
+  },
+]
+
 const behindScenesImages = [
   "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/cbpbts1a.JPG",
   "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/cbpbts2a.JPG",
@@ -586,6 +615,71 @@ function ReelsContent() {
   )
 }
 
+function VerticalFilmsSection() {
+  const [hoveredId, setHoveredId] = useState<number | null>(null)
+
+  // Pulls the video id out of a shorts / youtu.be / watch link
+  const getVideoId = (url: string): string | null => {
+    const match = url.match(/(?:youtube\.com\/(?:embed\/|shorts\/|watch\?v=)|youtu\.be\/)([^?&]+)/)
+    return match ? match[1] : null
+  }
+
+  return (
+    <div className="mt-16">
+      <div className="mb-8">
+        <h2 className="text-2xl font-bold mb-4">Vertical Format Films</h2>
+        <p className="text-gray-400 mb-6">
+          Documentary stories shot and finished for vertical screens. Hover to preview, click to watch in full.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap justify-center gap-6">
+        {documentaryVerticals.map((film) => (
+          <div
+            key={film.id}
+            className="group relative w-full max-w-[400px] overflow-hidden rounded-lg cursor-pointer border border-zinc-700 hover:border-red-500/50 transition-all duration-300"
+            style={{ aspectRatio: "9/16" }}
+            onClick={() => window.open(film.videoUrl, "_blank")}
+            onMouseEnter={() => setHoveredId(film.id)}
+            onMouseLeave={() => setHoveredId(null)}
+          >
+            {hoveredId === film.id ? (
+              <div className="w-full h-full relative">
+                <iframe
+                  src={`https://www.youtube.com/embed/${getVideoId(film.videoUrl)}?autoplay=1&mute=1&controls=0&rel=0&modestbranding=1&playsinline=1&loop=1&playlist=${getVideoId(film.videoUrl)}`}
+                  title={film.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full object-cover"
+                  style={{ border: "none" }}
+                />
+              </div>
+            ) : (
+              <>
+                <Image
+                  src={film.thumbnail || "/placeholder.svg"}
+                  alt={film.title}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-5">
+                  <span className="text-red-500 text-xs font-medium mb-1">Vertical</span>
+                  <h3 className="text-base font-bold text-white line-clamp-2">{film.title}</h3>
+                </div>
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="rounded-full bg-red-500 p-4">
+                    <Play className="h-5 w-5 fill-white" />
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function PortfolioPage() {
   return (
     <main className="min-h-screen bg-black text-white pt-24">
@@ -637,6 +731,9 @@ export default function PortfolioPage() {
               </p>
             </div>
             <PortfolioGrid category="documentary" />
+
+            {/* Vertical format films — this section appears under Documentary only */}
+            <VerticalFilmsSection />
           </TabsContent>
 
           <TabsContent value="shortfilm">
