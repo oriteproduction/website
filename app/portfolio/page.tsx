@@ -57,6 +57,18 @@ const behindScenesImages = [
 
 const reelsData: Reel[] = [
   {
+    id: 11,
+    title: "NKOS Reel 1",
+    thumbnail: "https://img.youtube.com/vi/WIDSnU6uM_E/maxresdefault.jpg",
+    videoUrl: "https://www.youtube.com/shorts/WIDSnU6uM_E",
+  },
+  {
+    id: 12,
+    title: "NKOS Reel 2",
+    thumbnail: "https://img.youtube.com/vi/60Zy94O2ytY/maxresdefault.jpg",
+    videoUrl: "https://www.youtube.com/shorts/60Zy94O2ytY",
+  },
+  {
     id: 1,
     title: "YouTube Short 1",
     thumbnail: "https://img.youtube.com/vi/P_-tHhkdojE/maxresdefault.jpg",
