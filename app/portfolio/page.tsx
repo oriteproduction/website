@@ -206,7 +206,6 @@ function PhotographyContent() {
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto3.jpg",
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto4.jpg",
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto5.jpg",
-        "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto6.jpg",
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto7.jpg",
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto8.jpg",
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto10.jpg",
