@@ -212,7 +212,6 @@ function PhotographyContent() {
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto11.jpg",
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto12.jpg",
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto13.jpg",                
-        "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalperson8.jpg",
       ],
     },
     {
