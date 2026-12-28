@@ -10,6 +10,7 @@ import ServiceCard from "@/components/service-card"
 import VideoHero from "@/components/video-hero"
 import HoverVideoCard from "@/components/hover-video-card"
 import CinematicVideoSection from "@/components/cinematic-video-section"
+import { OriteIntro } from "@/components/orite-intro"
 
 import styles from "./ClientsSection.module.css"
 
@@ -128,7 +129,9 @@ export default function Home() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col">
+    <>
+      <OriteIntro />
+      <main className="flex min-h-screen flex-col">
       {/* Hero Section */}
       <VideoHero landscapeVideoId="fZvXPYsBnz0" portraitVideoId="rC4804Ies4w" />
 
@@ -282,5 +285,6 @@ export default function Home() {
         </div>
       </section>
     </main>
+    </>
   )
 }
