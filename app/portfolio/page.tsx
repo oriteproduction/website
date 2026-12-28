@@ -202,8 +202,6 @@ function PhotographyContent() {
       name: "SecurityPal",
       logo: "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpal.png",
       photos: [
-        "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalperson9.jpg",
-        "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto1.jpg",
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto2.jpg",
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto3.jpg",
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto4.jpg",
@@ -216,13 +214,6 @@ function PhotographyContent() {
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto12.jpg",
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalphoto13.jpg",                
         "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalperson8.jpg",
-        "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalperson7.jpg",
-        "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalperson6.jpg",
-        "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalperson5.jpg",
-        "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalperson4.jpg",
-        "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalperson3.jpg",
-        "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalperson2.jpg",
-        "https://raw.githubusercontent.com/oriteproduction/thumbnails/main/secpalperson1.jpg",
       ],
     },
     {
